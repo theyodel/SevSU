@@ -22,7 +22,4 @@
     <tr>
         <td>13</td> <td>--</td> <td>--.--.--</td>
     </tr>
-    <tr>
-        <td>14</td> <td>--</td> <td>--.--.--</td>
-    </tr>
 </table>
