@@ -8,7 +8,7 @@
         <td>1</td> <td>90</td> <td>28.11.26</td>
     </tr>
     <tr>
-        <td>2</td> <td>--</td> <td>--.--.--</td>
+        <td>2</td> <td>90</td> <td>05.11.26</td>
     </tr>
     <tr>
         <td>3</td> <td>--</td> <td>--.--.--</td>

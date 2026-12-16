@@ -123,7 +123,7 @@ def coordWeb(rx1: tuple = (-5, 2), rx2: tuple = (-2.6, 1.8),
              alpha: float = 10, eps: float = 0.005,
              verbose: bool = False):
     table = {'Итерация': [], 'x1': [], 'x2': [],
-             'f(x1, x2)': [], 'f_min': [], 'x_min': [],
+             'f(x1, x2)': [], 'f_min': [], 'x_min': [], 'dx1': [], 'dx2': [],
              '(a1; b1)': [], '(a2, b2)': []}
 
     a1, b1 = rx1
@@ -139,34 +139,34 @@ def coordWeb(rx1: tuple = (-5, 2), rx2: tuple = (-2.6, 1.8),
         xs = np.arange(a1, b1 + dx1/2, dx1)
         ys = np.arange(a2, b2 + dx2/2, dx2)
 
-        # --- лог границ на КАЖДОЙ внешней итерации ---
         if verbose:
             print(f"[it {it:>2}] область: a1={a1:.4f}, b1={b1:.4f} | "
                   f"a2={a2:.4f}, b2={b2:.4f} | "
                   f"dx1={dx1:.4f}, dx2={dx2:.4f} | "
                   f"узлов={len(xs)}x{len(ys)}")
 
-        prev_min = f_min               # для проверки улучшения
-
         for x2 in ys:
             for x1 in xs:
                 val = f(x1, x2)
                 if val < f_min:
                     f_min, x_min = val, (x1, x2)
-                    iters += 1
-                    # пишем в table ТОЛЬКО при реальном улучшении
-                    table['Итерация'].append(iters)
-                    table['x1'].append(x1)
-                    table['x2'].append(x2)
-                    table['f(x1, x2)'].append(val)
-                    table['f_min'].append(f_min)
-                    table['x_min'].append(f'({x_min[0]:.4f}, {x_min[1]:.4f})')
-                    # --- лог границ области, в которой нашли улучшение ---
-                    table['(a1; b1)'].append(f'({a1:.4f}; {b1:.4f})')
-                    table['(a2, b2)'].append(f'({a2:.4f}; {b2:.4f})')
+        
+        iters += 1
+        table['Итерация'].append(iters)
+        table['x1'].append(x1)
+        table['x2'].append(x2)
+        table['f(x1, x2)'].append(val)
+        table['f_min'].append(f_min)
+        table['x_min'].append(f'({x_min[0]:.4f}, {x_min[1]:.4f})')
+        table['(a1; b1)'].append(f'({a1:.4f}; {b1:.4f})')
+        table['(a2, b2)'].append(f'({a2:.4f}; {b2:.4f})') 
+        table['dx1'].append(dx1)
+        table['dx2'].append(dx2)
+                    
 
-        if abs(f_star - f_min) < eps:
+        if abs(f_star - f_min) < eps: # условие выхода
             break
+
         f_star = f_min
 
         a1, b1 = x_min[0] - dx1/2, x_min[0] + dx1/2
@@ -180,9 +180,9 @@ def coordWeb(rx1: tuple = (-5, 2), rx2: tuple = (-2.6, 1.8),
     print(f"• Точка минимума: x_min = ({x_min[0]:.6f}; {x_min[1]:.6f})")
     print(f"• Значение в точке минимума: f(x_min) = {f_min:.6f}")
     print(f"• Финальная область: "
-          f"[{a1:+.6f}; {b1:+.6f}] × [{a2:+.6f}; {b2:+.6f}]")
+          f"[{a1:.6f}; {b1:.6f}] x [{a2:.6f}; {b2:.6f}]")
     print(f"• Финальный шаг: dx1 = {dx1:.6f}, dx2 = {dx2:.6f}")
-    print(f"• Заняло итераций: {iters} (внешних: {it})")
+    print(f"• Заняло итераций: {iters}")
     print("="*58 + "\n\n")
 
     viewPlot(rx1, rx2, pt=(x_min[0], x_min[1], f_min))

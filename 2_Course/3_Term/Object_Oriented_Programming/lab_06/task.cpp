@@ -101,6 +101,7 @@ ostream& operator<<(ostream& os, const man& _s) {
 int main() {
     int choice;
     man m1, m2;
+    double avg;
 
     while (true) {
         cout << "\n======== МЕНЮ =======" << endl;
@@ -118,6 +119,7 @@ int main() {
 
         case 0:
             return 0;
+            break;
 
         case 1:
             cout << "--- Объект #1 ---" << endl;
@@ -144,7 +146,7 @@ int main() {
             break;
 
         case 5:        
-            double avg = m1 / m2;
+            avg = m1 / m2;
             cout << "Средний рост: " << setprecision(2) << avg << " см" << endl;
             break;
 
