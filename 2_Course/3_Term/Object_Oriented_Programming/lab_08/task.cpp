@@ -16,7 +16,8 @@ class Triangle {
 public:
     void fill();
     double area() { return this->a * this->b * this->c / (4.0 * this->R); }
-    double getR() { return this->R; };
+    double getRadius() { return this->R; }
+    string getColor() { return this->color; }
 };
 
 double Triangle::readPositive(const string& name) {
@@ -65,12 +66,15 @@ int main() {
 
             // вывод результата: 12 позиций, точность 3 знака,
             // пробелы заменены на '~', выравнивание по правому краю
-            cout << "Площадь треугольника: S = "
+            cout << "Площадь треугольника:        S = "
                  << setw(12) << setfill('~') << right
                  << fixed << setprecision(3) << S << endl;
             cout << "Радиус описанной окружности: R = "
                  << setw(12) << setfill('~') << right
-                 << fixed << setprecision(3) << tr.getR() << endl;
+                 << fixed << setprecision(3) << tr.getRadius() << endl;
+            cout << "Заданный цвет окружности:        "
+                 << setw(12) << setfill('~') << right
+                 << fixed << setprecision(3) << tr.getColor() << endl;
         }
         catch (char) {              // ошибка в потоке ввода
             cout << "Ошибка ввода: введено некорректное значение!\n";
