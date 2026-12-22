@@ -1,0 +1,11 @@
+ipykernel
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+altair
+vega-datasets
+scikit-learn
+Faker
+sdv
