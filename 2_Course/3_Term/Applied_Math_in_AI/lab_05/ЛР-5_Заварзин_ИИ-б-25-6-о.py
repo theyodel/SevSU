@@ -5,25 +5,32 @@ import rich.table as tbl
 import tempfile
 import webbrowser
 import os
-import math
+from scipy.optimize import minimize_scalar
 
 np.random.seed(42)
+
+showPlots = False
+
 
 def f(x1, x2):
     return x1 * np.exp(x1) - (1 + np.exp(x1)) * np.cos(x2)
 
-def printTable(name: str, _table: dict):
+
+def gradient(x1, x2):
+    dfDx1 = np.exp(x1) * (1 + x1 - np.cos(x2))
+    dfDx2 = (1 + np.exp(x1)) * np.sin(x2)
+    return np.array([dfDx1, dfDx2], dtype=float)
+
+
+def printTable(name, tableData):
     console = cls.Console()
-    table = tbl.Table(title=name, show_lines=True, header_style='bold')
-
-    for col in _table.keys():
+    table = tbl.Table(title=name, show_lines=True, header_style="bold")
+    for col in tableData.keys():
         table.add_column(header=col, justify="center")
-
-    n_rows = max((len(v) for v in _table.values()), default=0)
-
-    for i in range(n_rows):
+    nRows = max((len(v) for v in tableData.values()), default=0)
+    for i in range(nRows):
         row = []
-        for values in _table.values():
+        for values in tableData.values():
             if i < len(values):
                 val = values[i]
                 if isinstance(val, float):
@@ -33,320 +40,270 @@ def printTable(name: str, _table: dict):
             else:
                 row.append("—")
         table.add_row(*row)
-
     console.print()
     console.print(table)
 
 
-def viewPlot(x1: tuple = (-2, 2), x2: tuple = (-2.6, 1.8), pt: tuple | None = None, n: int = 150):
+def viewPlot(x1=(-2, 2), x2=(-2.6, 1.8), pt=None, n=150):
     X1, X2 = np.meshgrid(np.linspace(*x1, n), np.linspace(*x2, n))
     Z = f(X1, X2)
-
     fig = go.Figure()
     fig.add_surface(x=X1, y=X2, z=Z, colorscale="Viridis",
                     opacity=0.9, showscale=False)
-
     if pt:
-        fig.add_scatter3d(x=[pt[0]], y=[pt[1]], z=[pt[2]],
-                          mode="markers+text",
-                          marker=dict(size=8, color="crimson",
-                                      line=dict(color="black", width=1)),
-                          text=[f"min ({pt[0]:.2f}; {pt[1]:.2f}; {pt[2]:.3f})"],
-                          textposition="top center",
-                          textfont=dict(color="crimson", size=12))
-
+        fig.add_scatter3d(
+            x=[pt[0]], y=[pt[1]], z=[pt[2]],
+            mode="markers+text",
+            marker=dict(size=8, color="crimson",
+                        line=dict(color="black", width=1)),
+            text=[f"min ({pt[0]:.2f}; {pt[1]:.2f}; {pt[2]:.3f})"],
+            textposition="top center",
+            textfont=dict(color="crimson", size=12),
+        )
     fig.update_layout(
         title=r"f(x1, x2) = x_1 * e^{x_1} - (1 + e^{x_1}) * cos(x_2)",
         scene=dict(
             xaxis_title="x1", yaxis_title="x2", zaxis_title="f",
             aspectmode="manual",
-            aspectratio=dict(x=1, y=(x2[1]-x2[0])/(x1[1]-x1[0]), z=0.5),
+            aspectratio=dict(
+                x=1, y=(x2[1] - x2[0]) / (x1[1] - x1[0]), z=0.5),
         ),
         margin=dict(l=0, r=0, t=40, b=0),
     )
     fig.show()
-
     fd, path = tempfile.mkstemp(suffix=".html")
     os.close(fd)
     fig.write_html(path, include_plotlyjs="cdn", auto_open=False)
     webbrowser.open(f"file://{os.path.abspath(path)}")
 
 
-# Линейный поиск шага по Армихо (для метода Коши)
-def line_search_strong_wolfe(f, grad_func, x1, x2, d1, d2, alpha0=1.0, c1=1e-4, c2=0.9, max_iter=50):
-    """
-    Линейный поиск по условиям Вольфе (сильные условия).
-    Более надёжный, чем Armijo.
-    """
-    f0 = f(x1, x2)
-    grad0 = grad_func(x1, x2)
-    phi0 = f0
-    derphi0 = grad0[0] * d1 + grad0[1] * d2  # производная в направлении d
+def lineSearchSciPy(x1, x2, d1, d2, upperBound=10.0, xatol=1e-6):
+    def phi(alpha):
+        return f(x1 + alpha * d1, x2 + alpha * d2)
+    f0 = phi(0.0)
+    result = minimize_scalar(
+        phi, method="bounded",
+        bounds=(0.0, upperBound),
+        options={"xatol": xatol, "maxiter": 500},
+    )
+    if not result.success or result.fun >= f0:
+        return 0.0
+    return float(result.x)
 
 
-    alpha = alpha0
-
-    for _ in range(max_iter):
-        x1_new = x1 + alpha * d1
-        x2_new = x2 + alpha * d2
-        f_new = f(x1_new, x2_new)
-        phi = f_new
-
-        # Условие Армихо (достаточное уменьшение)
-        if phi > phi0 + c1 * alpha * derphi0:
-            alpha *= 0.5
-            continue
-
-
-        grad_new = grad_func(x1_new, x2_new)
-        derphi = grad_new[0] * d1 + grad_new[1] * d2
-
-        # Сильное условие Вольфе (достаточная кривизна)
-        if abs(derphi) <= -c2 * derphi0:
-            return alpha
-
-
-        if derphi >= 0:
-            # Если производная стала положительной, уменьшаем alpha
-            alpha *= 0.5
-        else:
-            # Иначе увеличиваем alpha (но осторожно)
-            alpha *= 2.0
-
-
-    return alpha
-
-def koshi(x0: tuple, eps1: float = 0.005, eps2: float = 0.01, m: int = 250):
-    x1, x2 = x0
+def cauchyMethod(x0, eps1=0.005, eps2=0.01, m=250):
+    x1, x2 = map(float, x0)
+    fCur = f(x1, x2)
     table = {
-        'Итерация': [],
-        'x1': [],
-        'x2': [],
-        'f(x1, x2)': [],
-        '||grad||': [],
-        'alpha': []
+        "Итерация": [], "x1": [], "x2": [], "f(x1, x2)": [],
+        "||grad||": [], "alpha": [],
+        "||X^{k+1}-X^k||": [], "|f^{k+1}-f^k|": [],
     }
-
-    def gradient(x1, x2):
-        df_dx1 = np.exp(x1) * (1 + x1 - np.cos(x2))
-        df_dx2 = (1 + np.exp(x1)) * np.sin(x2)
-        return (df_dx1, df_dx2)
-
-
-    prev_f = f(x1, x2)
-    stop_reason = "Неизвестно"
-
-
-    for k in range(1, m + 1):
+    stopReason = "Неизвестно"
+    k = 0
+    while True:
         grad = gradient(x1, x2)
-        grad_norm = np.sqrt(grad[0]**2 + grad[1]**2)
-
-
-        # Критерий 1: норма градиента
-        if grad_norm < eps1:
-            stop_reason = f"||grad|| < {eps1}"
-            table['Итерация'].append(k)
-            table['x1'].append(x1)
-            table['x2'].append(x2)
-            table['f(x1, x2)'].append(prev_f)
-            table['||grad||'].append(grad_norm)
-            table['alpha'].append(0.0)
+        gradNorm = float(np.linalg.norm(grad))
+        if gradNorm < eps1:
+            stopReason = f"||grad|| < {eps1}"
+            if k == 0:
+                table["Итерация"].append(0)
+                table["x1"].append(x1)
+                table["x2"].append(x2)
+                table["f(x1, x2)"].append(fCur)
+                table["||grad||"].append(gradNorm)
+                table["alpha"].append(0.0)
+                table["||X^{k+1}-X^k||"].append(0.0)
+                table["|f^{k+1}-f^k|"].append(0.0)
             break
-
-
-        # Направление спуска (антиградиент)
+        if k >= m:
+            stopReason = f"Достигнут лимит итераций (m={m})"
+            if not table["Итерация"] or table["Итерация"][-1] != k:
+                table["Итерация"].append(k)
+                table["x1"].append(x1)
+                table["x2"].append(x2)
+                table["f(x1, x2)"].append(fCur)
+                table["||grad||"].append(gradNorm)
+                table["alpha"].append(0.0)
+                table["||X^{k+1}-X^k||"].append(0.0)
+                table["|f^{k+1}-f^k|"].append(0.0)
+            break
         d1, d2 = -grad[0], -grad[1]
-
-
-        # Линейный поиск с условиями Вольфе
-        alpha = line_search_strong_wolfe(f, gradient, x1, x2, d1, d2)
-
-
-        # Делаем шаг
-        x1_next = x1 + alpha * d1
-        x2_next = x2 + alpha * d2
-        f_next = f(x1_next, x2_next)
-
-        # Критерий 2: изменение функции
-        if abs(f_next - prev_f) < eps2:
-            stop_reason = f"|f_k - f_{k-1}| < {eps2}"
-            table['Итерация'].append(k)
-            table['x1'].append(x1_next)
-            table['x2'].append(x2_next)
-            table['f(x1, x2)'].append(f_next)
-            grad_next = gradient(x1_next, x2_next)
-            grad_norm_next = np.sqrt(grad_next[0]**2 + grad_next[1]**2)
-            table['||grad||'].append(grad_norm_next)
-            table['alpha'].append(alpha)
-            x1, x2 = x1_next, x2_next
-            prev_f = f_next
+        alpha = lineSearchSciPy(x1, x2, d1, d2)
+        if alpha == 0.0:
+            stopReason = "Линейный поиск не нашёл улучшения"
+            break
+        x1Next = x1 + alpha * d1
+        x2Next = x2 + alpha * d2
+        fNext = f(x1Next, x2Next)
+        gradNext = gradient(x1Next, x2Next)
+        gradNormNext = float(np.linalg.norm(gradNext))
+        dx = float(np.hypot(x1Next - x1, x2Next - x2))
+        df = abs(fNext - fCur)
+        k += 1
+        table["Итерация"].append(k)
+        table["x1"].append(x1Next)
+        table["x2"].append(x2Next)
+        table["f(x1, x2)"].append(fNext)
+        table["||grad||"].append(gradNormNext)
+        table["alpha"].append(alpha)
+        table["||X^{k+1}-X^k||"].append(dx)
+        table["|f^{k+1}-f^k|"].append(df)
+        x1, x2 = x1Next, x2Next
+        fCur = fNext
+        if dx < eps1 and df < eps2:
+            stopReason = f"||X^(k+1)-X^k|| < {eps1} и |f^(k+1)-f^k| < {eps2}"
             break
 
-        # Обновляем переменные
-        x1, x2 = x1_next, x2_next
-        prev_f = f_next
-
-
-        # Логируем итерацию
-        table['Итерация'].append(k)
-        table['x1'].append(x1)
-        table['x2'].append(x2)
-        table['f(x1, x2)'].append(prev_f)
-        table['||grad||'].append(grad_norm)
-        table['alpha'].append(alpha)
-
-    else:
-        stop_reason = "Достигнут лимит итераций"
-
-    print(f"\nОстановка: {stop_reason}")
-    printTable("Метод Коши: таблица итераций", table)
-
-    print(f"\n\nРезультат вычисления по методу КОШИ")
+    print(f"\nОстановка: {stopReason}")
+    printTable("Метод Коши", table)
+    print("\n\nРезультат вычисления по методу КОШИ")
     print(f"• Точка минимума: x_min = ({x1:.6f}; {x2:.6f})")
-    print(f"• Значение в точке минимума: f(x_min) = {f(x1, x2):.6f}")
+    print(f"• Значение в точке минимума: f(x_min) = {fCur:.6f}")
     print(f"• Заняло итераций: {table['Итерация'][-1]}")
-    print("="*58 + "\n\n")
+    print("=" * 58 + "\n\n")
+    if showPlots:
+        viewPlot(pt=(x1, x2, fCur))
+    return x1, x2, fCur, table
 
-    viewPlot(pt=(x1, x2, prev_f))
 
-    return x1, x2, prev_f, table
-
-
-def fletcher_reeves(x0: tuple, eps1: float = 0.005, eps2: float = 0.01, m: int = 250):
-    """
-    Метод Флетчера-Ривса (сопряжённых градиентов)
-    """
-    x1, x2 = x0
+def fletcherReevesMethod(x0, eps1=0.005, eps2=0.01, m=250, restartThresh=0.2):
+    x1, x2 = map(float, x0)
+    fCur = f(x1, x2)
     table = {
-        'Итерация': [],
-        'x1': [],
-        'x2': [],
-        'f(x1, x2)': [],
-        '||grad||': [],
-        'alpha': [],
-        'beta': []
+        "Итерация": [], "x1": [], "x2": [], "f(x1, x2)": [],
+        "df/dx1": [], "df/dx2": [], "||grad||": [],
+        "alpha": [], "beta": [], 'S1': [], 'S2': [],
+        "||X^{k+1}-X^k||": [], "|f^{k+1}-f^k|": [],
     }
-
-    def gradient(x1, x2):
-        df_dx1 = np.exp(x1) * (1 + x1 - np.cos(x2))
-        df_dx2 = (1 + np.exp(x1)) * np.sin(x2)
-        return np.array([df_dx1, df_dx2])
-
-    prev_f = f(x1, x2)
-    stop_reason = "Неизвестно"
-
-    # Начальное направление — антиградиент
-    grad = gradient(x1, x2)
-    grad_norm = np.linalg.norm(grad)
-    direction = -grad  # S⁰ = -∇f(X⁰)
-
-
-    for k in range(1, m + 1):
-        # Критерий 1: норма градиента
-        if grad_norm < eps1:
-            stop_reason = f"||grad|| < {eps1}"
-            table['Итерация'].append(k)
-            table['x1'].append(x1)
-            table['x2'].append(x2)
-            table['f(x1, x2)'].append(prev_f)
-            table['||grad||'].append(grad_norm)
-            table['alpha'].append(0.0)
-            table['beta'].append(0.0)
+    gPrev = None
+    gPrevNorm = 0.0
+    SPrev = None
+    stopReason = "Неизвестно"
+    k = 0
+    while True:
+        g = gradient(x1, x2)
+        gNorm = float(np.linalg.norm(g))
+        if gNorm < eps1:
+            stopReason = f"||grad|| < {eps1}"
+            if k == 0:
+                table["Итерация"].append(0)
+                table["x1"].append(x1)
+                table["x2"].append(x2)
+                table["f(x1, x2)"].append(fCur)
+                table["df/dx1"].append(g[0])
+                table["df/dx2"].append(g[1])
+                table["||grad||"].append(gNorm)
+                table["alpha"].append(0.0)
+                table["beta"].append(0.0)
+                table['S1'].append(-gNorm)
+                table['S2'].append(-gNorm)
+                table["||X^{k+1}-X^k||"].append(0.0)
+                table["|f^{k+1}-f^k|"].append(0.0)
+            break
+        if k >= m:
+            stopReason = f"Достигнут лимит итераций (m={m})"
+            if not table["Итерация"] or table["Итерация"][-1] != k:
+                table["Итерация"].append(k)
+                table["x1"].append(x1)
+                table["x2"].append(x2)
+                table["f(x1, x2)"].append(fCur)
+                table["df/dx1"].append(g[0])
+                table["df/dx2"].append(g[1])
+                table["||grad||"].append(gNorm)
+                table["alpha"].append(0.0)
+                table["beta"].append(0.0)
+                table['S1'].append(S[0])
+                table['S2'].append(S[1])
+                table["||X^{k+1}-X^k||"].append(0.0)
+                table["|f^{k+1}-f^k|"].append(0.0)
             break
 
-        # Линейный поиск оптимального шага alpha
-        alpha = line_search_strong_wolfe(f, gradient, x1, x2,
-                                      direction[0], direction[1])
+        # Определение направления S^k с Powell restart
+        if k == 0:
+            S = -g.copy()
+            betaUsed = 0.0
+        else:
+            cosAngle = abs(float(np.dot(g, gPrev))) / (gNorm ** 2 + 1e-30)
+            if cosAngle >= restartThresh:
+                # Powell restart: направления потеряли H-сопряжённость
+                S = -g.copy()
+                betaUsed = 0.0
+            else:
+                betaUsed = (gNorm ** 2) / (gPrevNorm ** 2 + 1e-30)
+                S = -g + betaUsed * SPrev
+                if float(np.dot(g, S)) >= 0.0:
+                    S = -g.copy()
+                    betaUsed = 0.0
 
-        # Делаем шаг
-        x1_next = x1 + alpha * direction[0]
-        x2_next = x2 + alpha * direction[1]
-        f_next = f(x1_next, x2_next)
-
-        # Критерий 2: изменение функции
-        if abs(f_next - prev_f) < eps2:
-            stop_reason = f"|f_k - f_{k-1}| < {eps2}"
-            table['Итерация'].append(k)
-            table['x1'].append(x1_next)
-            table['x2'].append(x2_next)
-            table['f(x1, x2)'].append(f_next)
-            grad_next = gradient(x1_next, x2_next)
-            grad_norm_next = np.linalg.norm(grad_next)
-            table['||grad||'].append(grad_norm_next)
-            table['alpha'].append(alpha)
-            table['beta'].append(0.0)  # beta не вычисляется на остановке
-            x1, x2 = x1_next, x2_next
-            prev_f = f_next
+        alpha = lineSearchSciPy(x1, x2, S[0], S[1])
+        if alpha == 0.0:
+            stopReason = "Линейный поиск не нашёл улучшения"
             break
 
-        # Вычисляем новый градиент
-        grad_new = gradient(x1_next, x2_next)
-        grad_norm_new = np.linalg.norm(grad_new)
+        x1Next = x1 + alpha * S[0]
+        x2Next = x2 + alpha * S[1]
+        fNext = f(x1Next, x2Next)
+        dx = float(np.hypot(x1Next - x1, x2Next - x2))
+        df = abs(fNext - fCur)
 
+        k += 1
+        table["Итерация"].append(k)
+        table["x1"].append(x1Next)
+        table["x2"].append(x2Next)
+        table["f(x1, x2)"].append(fNext)
+        table["df/dx1"].append(g[0])
+        table["df/dx2"].append(g[1])
+        table["||grad||"].append(gNorm)
+        table["alpha"].append(alpha)
+        table["beta"].append(betaUsed)
+        table['S1'].append(S[0])
+        table['S2'].append(S[1])
+        table["||X^{k+1}-X^k||"].append(dx)
+        table["|f^{k+1}-f^k|"].append(df)
 
-        # Вычисляем beta по формуле Флетчера-Ривса
-        beta = (grad_norm_new ** 2) / (grad_norm ** 2)
+        gPrev = g.copy()
+        gPrevNorm = gNorm
+        SPrev = S.copy()
+        x1, x2 = x1Next, x2Next
+        fCur = fNext
 
-        # Новое направление поиска
-        direction = -grad_new + beta * direction
+        if dx < eps1 and df < eps2:
+            stopReason = f"||X^(k+1)-X^k|| < {eps1} и |f^(k+1)-f^k| < {eps2}"
+            break
 
-
-        # Обновляем переменные
-        x1, x2 = x1_next, x2_next
-        prev_f = f_next
-        grad = grad_new
-        grad_norm = grad_norm_new
-
-
-        # Логируем итерацию
-        table['Итерация'].append(k)
-        table['x1'].append(x1)
-        table['x2'].append(x2)
-        table['f(x1, x2)'].append(prev_f)
-        table['||grad||'].append(grad_norm)
-        table['alpha'].append(alpha)
-        table['beta'].append(beta)
-
-    else:
-        stop_reason = "Достигнут лимит итераций"
-
-
-    print(f"\nОстановка: {stop_reason}")
-
+    print(f"\nОстановка: {stopReason}")
     printTable("Метод Флетчера-Ривса", table)
-    
-    print(f"\n\nРезультат вычисления по методу ФЛЕТЧЕРА-РИВСА")
+    print("\n\nРезультат вычисления по методу ФЛЕТЧЕРА-РИВСА")
     print(f"• Точка минимума: x_min = ({x1:.6f}; {x2:.6f})")
-    print(f"• Значение в точке минимума: f(x_min) = {f(x1, x2):.6f}")
+    print(f"• Значение в точке минимума: f(x_min) = {fCur:.6f}")
     print(f"• Заняло итераций: {table['Итерация'][-1]}")
-    print("="*58 + "\n\n")
-
-    viewPlot(pt=(x1, x2, prev_f))
-
-    return (x1, x2), prev_f, table
+    print("=" * 58 + "\n\n")
+    if showPlots:
+        viewPlot(x2=(-7, -2), pt=(x1, x2, fCur))
+    return (x1, x2), fCur, table
 
 
 def mainloop():
+    global showPlots
     while True:
         print("\n\n======== МЕНЮ ========")
         print("1. Метод Коши")
         print("2. Метод Флетчера-Ривса")
         print("3. Показать график функции")
-        print("4. Выход")
+        print(f"4. {"Выключить" if showPlots else "Включить"} отображение графиков в методах")
+        print("0. Выход")
         c = int(input("-> "))
-        
         if c == 1:
-            koshi((-2, -2.6))
-
+            cauchyMethod((-2, -2.6))
         elif c == 2:
-            fletcher_reeves((-2, -2.6))
-
+            fletcherReevesMethod((-2, -2.6))
         elif c == 3:
             viewPlot()
-
         elif c == 4:
+            showPlots = not showPlots
+        elif c == 0:
             return
-
         else:
             print("Неопознанная команда!\n\n")
 
