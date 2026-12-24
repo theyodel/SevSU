@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>БанкаБанк — Чат с банком</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="logo" href="index.html">
+      Банка<span class="logo-accent">Банк</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="accounts.html">Счета</a>
+      <a href="transfer.html">Перевод</a>
+      <a href="history.html">История</a>
+      <a href="cashback.html">Кэшбек</a>
+      <a href="chat.html" class="active">Чат</a>
+    </nav>
+    <div class="profile">
+      <span class="profile-name">Арсений Заварзин</span>
+      <div class="avatar">АЗ</div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="container">
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Чат с банком</h1>
+        <p class="page-sub">Отвечаем круглосуточно</p>
+      </div>
+    </div>
+
+    <div class="chat">
+
+      <div class="chat-head">
+        <div class="chat-avatar">Б</div>
+        <div>
+          <div class="chat-name">Банка (Бот)</div>
+          <div class="chat-status">● онлайн</div>
+        </div>
+      </div>
+
+      <div class="chat-body">
+
+        <div class="msg bot">
+          Здравствуйте, Арсений! Я — виртуальный помощник БанкаБанка. Чем могу помочь?
+          <div class="msg-time">14:02</div>
+        </div>
+
+        <div class="msg user">
+          Хочу заблокировать карту
+          <div class="msg-time">14:03</div>
+        </div>
+
+        <div class="msg bot">
+          Понял вас. Карта •••• 4417 будет заблокирована. Подтвердите операцию, пожалуйста.
+          <div class="msg-actions">
+            <span class="btn btn-ghost btn-sm">Подтвердить</span>
+            <span class="btn btn-ghost btn-sm">Отмена</span>
+          </div>
+          <div class="msg-time">14:03</div>
+        </div>
+
+        <div class="msg user">
+          Подтверждаю
+          <div class="msg-time">14:04</div>
+        </div>
+
+        <div class="msg bot">
+          Готово! Карта заблокирована. Новую карту можно заказать в разделе <span><a href="accounts.html">«Счета»</a></span>.
+          <div class="msg-time">14:04</div>
+        </div>
+
+        <div class="chips">
+          <span class="chip">Перевыпустить карту</span>
+          <span class="chip">Проверить баланс</span>
+          <span class="chip">Оспорить операцию</span>
+        </div>
+
+      </div>
+
+      <div class="chat-foot">
+        <input class="chat-input" type="text" placeholder="Напишите сообщение...">
+        <button class="send" type="button" aria-label="Отправить">
+          ⇧
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>2026 © БанкаБанк. Демонстрационный проект.</span>
+    <a href="tel:88001234567"><span>Поддержка 24/7 · 8 800 123-45-67</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

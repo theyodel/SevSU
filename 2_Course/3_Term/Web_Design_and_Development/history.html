@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>БанкаБанк — История операций</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="logo" href="index.html">
+      Банка<span class="logo-accent">Банк</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="accounts.html">Счета</a>
+      <a href="transfer.html">Перевод</a>
+      <a href="history.html" class="active">История</a>
+      <a href="cashback.html">Кэшбек</a>
+      <a href="chat.html">Чат</a>
+    </nav>
+    <div class="profile">
+      <span class="profile-name">Арсений Заварзин</span>
+      <div class="avatar">АЗ</div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="container">
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">История операций</h1>
+        <p class="page-sub">Все ваши операции за выбранный период</p>
+      </div>
+    </div>
+
+    <!-- Сводка -->
+    <div class="grid grid-3">
+      <div class="stat">
+        <div class="stat-label">Расходы за декабрь</div>
+        <div class="stat-value">84 320 ₽</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Доходы за декабрь</div>
+        <div class="stat-value">120 000 ₽</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Кэшбек за декабрь</div>
+        <div class="stat-value" style="color:var(--purple-2)">1 240 ₽</div>
+      </div>
+    </div>
+
+    <!-- Фильтры + список -->
+    <div class="card mt-24">
+
+      <div class="row-between" style="flex-wrap:wrap;gap:12px">
+        <div class="chips">
+          <span class="chip active">Все</span>
+          <span class="chip">Расходы</span>
+          <span class="chip">Доходы</span>
+          <span class="chip">Переводы</span>
+          <span class="chip">Кэшбек</span>
+        </div>
+        <input class="input" type="text" placeholder="Поиск по операциям" style="max-width:260px">
+      </div>
+
+      <div class="group-title">Сегодня</div>
+
+      <div class="tx">
+        <div class="tx-icon">П</div>
+        <div class="tx-info">
+          <div class="tx-title">Пятёрочка</div>
+          <div class="tx-sub">Супермаркеты · 14:32</div>
+        </div>
+        <div class="tx-amount">−1 240 ₽</div>
+      </div>
+
+      <div class="tx">
+        <div class="tx-icon">З</div>
+        <div class="tx-info">
+          <div class="tx-title">Зарплата</div>
+          <div class="tx-sub">Поступление · 09:00</div>
+        </div>
+        <div class="tx-amount plus">+120 000 ₽</div>
+      </div>
+
+      <div class="group-title">Вчера</div>
+
+      <div class="tx">
+        <div class="tx-icon">Т</div>
+        <div class="tx-info">
+          <div class="tx-title">Яндекс Такси</div>
+          <div class="tx-sub">Транспорт · 21:14</div>
+        </div>
+        <div class="tx-amount">−389 ₽</div>
+      </div>
+
+      <div class="tx">
+        <div class="tx-icon">К</div>
+        <div class="tx-info">
+          <div class="tx-title">Кофемания</div>
+          <div class="tx-sub">Кафе · 12:05</div>
+        </div>
+        <div class="tx-amount">−560 ₽</div>
+      </div>
+
+      <div class="tx">
+        <div class="tx-icon">О</div>
+        <div class="tx-info">
+          <div class="tx-title">Ozon</div>
+          <div class="tx-sub">Онлайн-покупки · 10:41</div>
+        </div>
+        <div class="tx-amount">−2 340 ₽</div>
+      </div>
+
+      <div class="group-title">20 декабря</div>
+
+      <div class="tx">
+        <div class="tx-icon">А</div>
+        <div class="tx-info">
+          <div class="tx-title">Аптека 36,6</div>
+          <div class="tx-sub">Здоровье · 18:22</div>
+        </div>
+        <div class="tx-amount">−870 ₽</div>
+      </div>
+
+      <div class="tx">
+        <div class="tx-icon">А</div>
+        <div class="tx-info">
+          <div class="tx-title">Перевод Анне Смирновой</div>
+          <div class="tx-sub">Перевод · 15:07</div>
+        </div>
+        <div class="tx-amount">−5 000 ₽</div>
+      </div>
+
+      <div class="tx">
+        <div class="tx-icon">К</div>
+        <div class="tx-info">
+          <div class="tx-title">Кэшбек за апрель</div>
+          <div class="tx-sub">Начисление · 11:00</div>
+        </div>
+        <div class="tx-amount plus">+1 180 ₽</div>
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>2026 © БанкаБанк. Демонстрационный проект.</span>
+    <a href="tel:88001234567"><span>Поддержка 24/7 · 8 800 123-45-67</span></a>
+  </div>
+</footer>
+
+</body>
+</html>

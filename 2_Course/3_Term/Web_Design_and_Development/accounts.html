@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>БанкаБанк — Счета и карты</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="logo" href="index.html">
+      Банка<span class="logo-accent">Банк</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="accounts.html" class="active">Счета</a>
+      <a href="transfer.html">Перевод</a>
+      <a href="history.html">История</a>
+      <a href="cashback.html">Кэшбек</a>
+      <a href="chat.html">Чат</a>
+    </nav>
+    <div class="profile">
+      <span class="profile-name">Арсений Заварзин</span>
+      <div class="avatar">АЗ</div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="container">
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Счета и карты</h1>
+        <p class="page-sub">Управляйте своими счетами и картами в одном месте</p>
+      </div>
+      <a class="btn btn-primary" href="#">Открыть счёт</a>
+    </div>
+
+    <!-- Карта + общий баланс -->
+    <div class="split-2">
+      <div class="plastic">
+        <div class="plastic-top">
+          <span class="plastic-brand">БанкаБанк</span>
+          <span class="badge">Дебетовая</span>
+        </div>
+        <div>
+          <div class="plastic-num">•••• •••• •••• 4417</div>
+          <div class="plastic-bottom">
+            <span>ARSENII ZAVARZIN</span>
+            <span>09/28</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-sub">Общий баланс по всем счетам</div>
+        <div class="balance-value" style="margin-top:6px">1 760 730,50 ₽</div>
+        <div class="balance-meta">
+          <span>4 счёта</span>
+          <span>2 карты</span>
+        </div>
+        <div class="balance-actions">
+          <a class="btn btn-primary btn-sm" href="transfer.html">Перевести</a>
+          <a class="btn btn-ghost btn-sm" href="history.html">История</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Все счета -->
+    <h2 class="section-title">Все счета</h2>
+    <div class="grid grid-2">
+
+      <div class="account">
+        <div class="account-top">
+          <div>
+            <div class="account-name">Основной счёт</div>
+            <div class="account-num">•••• 4417</div>
+          </div>
+          <span class="badge">Дебетовый</span>
+        </div>
+        <div class="account-balance">248 730,50 ₽</div>
+        <div class="account-foot">
+          <a class="btn btn-ghost btn-sm" href="transfer.html">Перевести</a>
+          <a class="btn btn-ghost btn-sm" href="history.html">История</a>
+        </div>
+      </div>
+
+      <div class="account">
+        <div class="account-top">
+          <div>
+            <div class="account-name">Накопительный счёт</div>
+            <div class="account-num">•••• 8820</div>
+          </div>
+          <span class="badge">5% годовых</span>
+        </div>
+        <div class="account-balance">1 512 000,00 ₽</div>
+        <div class="account-foot">
+          <a class="btn btn-ghost btn-sm" href="transfer.html">Пополнить</a>
+          <a class="btn btn-ghost btn-sm" href="history.html">История</a>
+        </div>
+      </div>
+
+      <div class="account">
+        <div class="account-top">
+          <div>
+            <div class="account-name">Валютный счёт</div>
+            <div class="account-num">•••• 1103</div>
+          </div>
+          <span class="badge">USD</span>
+        </div>
+        <div class="account-balance">1 250,00 $</div>
+        <div class="account-foot">
+          <a class="btn btn-ghost btn-sm" href="transfer.html">Перевести</a>
+          <a class="btn btn-ghost btn-sm" href="history.html">История</a>
+        </div>
+      </div>
+
+      <div class="account">
+        <div class="account-top">
+          <div>
+            <div class="account-name">Кредитная карта</div>
+            <div class="account-num">•••• 7745</div>
+          </div>
+          <span class="badge">Льготный период</span>
+        </div>
+        <div class="account-balance">−45 000,00 ₽</div>
+        <div class="account-foot">
+          <a class="btn btn-ghost btn-sm" href="transfer.html">Погасить</a>
+          <a class="btn btn-ghost btn-sm" href="history.html">История</a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>2026 © БанкаБанк. Демонстрационный проект.</span>
+    <a href="tel:88001234567"><span>Поддержка 24/7 · 8 800 123-45-67</span></a>
+  </div>
+</footer>
+</body>
+</html>

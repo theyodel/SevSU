@@ -1,0 +1,918 @@
+body{
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #121214;
+  color: #f3f3f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+/* сброс отступов */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+::selection{
+  background-color: rgba(139,92,246,.4);
+}
+
+a{
+  color: inherit;
+  text-decoration: none;
+}
+
+ul{
+  list-style: none;
+}
+
+button, input, select, textarea{
+  font: inherit;
+  color: inherit;
+}
+
+img, svg{
+  display: block;
+}
+
+/* основной контейнер по центру */
+.container{
+  width: 100%;
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* отступы, понадобились разные */
+.mt-8{
+  margin-top: 8px;
+}
+.mt-12{
+  margin-top: 12px;
+}
+.mt-16{
+  margin-top: 16px;
+}
+.mt-24{
+  margin-top: 24px;
+}
+.mb-16{
+  margin-bottom: 16px;
+}
+.w-full{
+  width: 100%;
+}
+
+/* верхняя панель, прилипает сверху */
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(18,18,20,.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #232329;
+}
+
+.topbar-inner{
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 72px;
+}
+
+.logo{
+  display: flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+/* вторая половина лого фиолетовая */
+.logo-accent{
+  color: #a78bfa;
+}
+
+.nav{
+  display: flex;
+  gap: 4px;
+  margin-left: 6px;
+}
+
+.nav a{
+  padding: 9px 14px;
+  border-radius: 999px;
+  color: #9797a5;
+  font-size: 14px;
+  font-weight: 500;
+  transition: .18s;
+}
+
+.nav a:hover{
+  color: #f3f3f6;
+  background-color: #212128;
+}
+
+/* активная ссылка меню */
+.nav a.active{
+  color: #fff;
+  background-color: rgba(139,92,246,.15);
+  box-shadow: inset 0 0 0 1px rgba(139,92,246,.35);
+}
+
+.profile{
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-name{
+  font-size: 13px;
+  color: #9797a5;
+}
+
+/* круглая аватарка с градиентом */
+.avatar{
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff;
+}
+
+.main{
+  padding-top: 34px;
+  padding-bottom: 70px;
+}
+
+.page-head{
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.page-title{
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+.page-sub{
+  color: #9797a5;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.section-title{
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 30px;
+  margin-bottom: 14px;
+  letter-spacing: -.01em;
+}
+
+/* две колонки, слева больше */
+.split{
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.split-2{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.grid{
+  display: grid;
+  gap: 18px;
+}
+
+.grid-2{
+  grid-template-columns: 1fr 1fr;
+}
+
+.grid-3{
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.grid-4{
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+/* карточка темная с рамкой */
+.card{
+  background-color: #1a1a1f;
+  border: 1px solid #232329;
+  border-radius: 20px;
+  padding: 22px;
+}
+
+.card-title{
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.card-sub{
+  color: #9797a5;
+  font-size: 13px;
+}
+
+.row-between{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.link{
+  color: #a78bfa;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .18s;
+}
+
+.link:hover{
+  color: #c4b5fd;
+}
+
+.badge{
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background-color: rgba(139,92,246,.14);
+  color: #a78bfa;
+}
+
+/* большой блок с балансом, тут два градиента чтобы было красиво */
+.balance{
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: 28px;
+  height: 100%;
+  background:
+    radial-gradient(650px 320px at 100% 0%, rgba(168,85,247,.35), transparent 67%),
+    radial-gradient(520px 280px at 0% 100%, rgba(91,33,182,.35), transparent 67%),
+    #1a1a1f;
+  border: 1px solid rgba(139,92,246,.22);
+}
+
+.balance-label{
+  color: #9797a5;
+  font-size: 13px;
+}
+
+.balance-value{
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+.balance-meta{
+  color: #9797a5;
+  font-size: 13px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: .18s;
+  background: none;
+}
+
+.btn-primary{
+  background-color: #a78bfa;
+  color: #fff;
+}
+
+.btn-primary:hover{
+  filter: brightness(1.08);
+}
+
+.btn-ghost{
+  background-color: #212128;
+  color: #f3f3f6;
+  border-color: #2b2b34;
+}
+
+.btn-ghost:hover{
+  background-color: #2a2a33;
+}
+
+.btn-sm{
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+/* 4 иконки быстрых действий */
+.quick{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  color: #fff;
+}
+.quick-item{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 10px;
+  border-radius: 16px;
+  background-color: #1a1a1f;
+  border: 1px solid #232329;
+  transition: .18s;
+  text-align: center;
+}
+.quick-item:hover{
+  transform: translateY(-2px);
+  border-color: rgba(139,92,246,.4);
+  background-color: #212128;
+}
+.quick-icon{
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background-color: rgba(139,92,246,.14);
+  display: grid;
+  place-items: center;
+}
+.quick-icon img{
+  width: 20px;
+  height: 20px;
+  color: #fff;
+}
+.quick-label{
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* список транзакций */
+.tx{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #232329;
+}
+
+/* у последней не нужна линия, убрал */
+.tx:last-child{
+  border-bottom: none;
+}
+
+.tx-icon{
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  background-color: #212128;
+  color: #a78bfa;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.tx-info{
+  flex: 1;
+  min-width: 0;
+}
+
+.tx-title{
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+.tx-sub{
+  color: #9797a5;
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+
+.tx-amount{
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* приход показываю зеленым */
+.tx-amount.plus{
+  color: #4ade80;
+}
+
+.group-title{
+  font-size: 12.5px;
+  color: #9797a5;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-top: 18px;
+  margin-bottom: 4px;
+}
+
+.chips{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip{
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: #1a1a1f;
+  border: 1px solid #2b2b34;
+  font-size: 13px;
+  color: #9797a5;
+  cursor: pointer;
+  transition: .18s;
+}
+
+.chip:hover{
+  color: #f3f3f6;
+  border-color: rgba(139,92,246,.4);
+}
+
+.chip.active{
+  background-color: rgba(139,92,246,.16);
+  color: #fff;
+  border-color: rgba(139,92,246,.5);
+}
+
+.field{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.field label{
+  font-size: 13px;
+  color: #9797a5;
+}
+
+/* инпуты и селекты одинаковые */
+.input, select, textarea{
+  width: 100%;
+  background-color: #212128;
+  border: 1px solid #2b2b34;
+  border-radius: 12px;
+  padding: 13px 14px;
+  font-size: 14.5px;
+  outline: none;
+  transition: .18s;
+}
+
+.input::placeholder{
+  color: #6b6b78;
+}
+
+/* подсветка фиолетовым когда поле активно */
+.input:focus, select:focus, textarea:focus{
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139,92,246,.18);
+}
+
+.account{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 20px;
+  background-color: #1a1a1f;
+  border: 1px solid #232329;
+  transition: .18s;
+}
+
+.account:hover{
+  border-color: rgba(139,92,246,.35);
+}
+
+.account-top{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-name{
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.account-num{
+  color: #9797a5;
+  font-size: 13px;
+}
+
+.account-balance{
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.account-foot{
+  display: flex;
+  gap: 8px;
+}
+
+/* банковская карта, градиент фиолетовый */
+.plastic{
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.6 / 1;
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #3b1d7a 0%, #7c3aed 55%, #a855f7 100%);
+  box-shadow: 0 18px 40px rgba(91,33,182,.35);
+}
+
+/* блик на карте */
+.plastic::after{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(320px 220px at 80% 10%, rgba(255,255,255,.18), transparent 60%);
+  pointer-events: none;
+}
+
+.plastic-top{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.plastic-brand{
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.plastic-num{
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  position: relative;
+  z-index: 1;
+}
+
+.plastic-bottom{
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(255,255,255,.8);
+  letter-spacing: .06em;
+  margin-top: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.stat{
+  background-color: #1a1a1f;
+  border: 1px solid #232329;
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.stat-label{
+  color: #9797a5;
+  font-size: 12.5px;
+}
+
+.stat-value{
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  margin-top: 6px;
+}
+
+/* полоска прогресса */
+.progress{
+  height: 8px;
+  border-radius: 99px;
+  background-color: #212128;
+  overflow: hidden;
+}
+
+.progress span{
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+}
+
+/* категории расходов */
+.cat{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: #1a1a1f;
+  border: 1px solid #232329;
+  transition: .18s;
+}
+
+.cat:hover{
+  border-color: rgba(139,92,246,.4);
+}
+
+.cat-left{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cat-icon{
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  background-color: rgba(139,92,246,.14);
+  color: #a78bfa;
+  display: grid;
+  place-items: center;
+}
+
+.cat-name{
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+.cat-sub{
+  font-size: 12.5px;
+  color: #9797a5;
+}
+
+.cat-pct{
+  font-weight: 800;
+  font-size: 18px;
+  color: #a78bfa;
+  white-space: nowrap;
+}
+
+/* чат с ботом */
+.chat{
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 220px);
+  min-height: 520px;
+  background-color: #1a1a1f;
+  border: 1px solid #232329;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.chat-head{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #232329;
+}
+
+.chat-avatar{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.chat-name{
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+/* бот онлайн */
+.chat-status{
+  font-size: 12.5px;
+  color: #4ade80;
+}
+
+.chat-body{
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* сообщения */
+.msg{
+  max-width: 72%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* сообщение бота слева */
+.msg.bot{
+  align-self: flex-start;
+  background-color: #212128;
+  border-bottom-left-radius: 6px;
+}
+
+/* сообщение юзера справа, фиолетовое */
+.msg.user{
+  align-self: flex-end;
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+
+.msg-time{
+  font-size: 11px;
+  opacity: .6;
+  margin-top: 5px;
+}
+
+.msg-actions{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.chat-foot{
+  padding: 14px 16px;
+  border-top: 1px solid #232329;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.chat-input{
+  flex: 1;
+  background-color: #212128;
+  border: 1px solid #2b2b34;
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 14px;
+  outline: none;
+  transition: .18s;
+}
+
+.chat-input:focus{
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139,92,246,.18);
+}
+
+/* кнопка отправить, стрелка */
+.send{
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: .18s;
+}
+
+.send:hover{
+  filter: brightness(1.1);
+}
+
+.footer{
+  border-top: 1px solid #232329;
+  padding: 28px 0;
+  color: #9797a5;
+  font-size: 13px;
+}
+
+.footer-inner{
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer a{
+  transition: .4s;
+}
+
+.footer a:hover{
+  color: #a78bfa;
+  text-decoration: underline;
+}
+
+/* адаптив для планшетов */
+@media (max-width: 980px){
+  .split{
+    grid-template-columns: 1fr;
+  }
+  .grid-3{
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* адаптив для телефонов */
+@media (max-width: 760px){
+  .split-2, .grid-2, .grid-3, .grid-4{
+    grid-template-columns: 1fr;
+  }
+  .page-title{
+    font-size: 24px;
+  }
+  .balance-value{
+    font-size: 34px;
+  }
+
+  /* иконки поменьше чтобы влезли */
+  .quick{
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .quick-item{
+    padding: 12px 4px;
+    gap: 6px;
+    border-radius: 14px;
+  }
+  .quick-icon{
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+  .quick-icon img{
+    width: 18px;
+    height: 18px;
+  }
+  .quick-label{
+    font-size: 11px;
+  }
+}
+
+/* совсем маленькие экраны, проверял в браузере */
+@media (max-width: 360px){
+  .quick{
+    gap: 4px;
+  }
+  .quick-item{
+    padding: 10px 2px;
+  }
+  .quick-icon{
+    width: 34px;
+    height: 34px;
+  }
+  .quick-icon img{
+    width: 16px;
+    height: 16px;
+  }
+  .quick-label{
+    font-size: 10px;
+  }
+}

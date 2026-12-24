@@ -1,9 +1,145 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        
-    </head>
-    <body>
-        
-    </body>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>БанкаБанк</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="logo" href="index.html">
+      Банка<span class="logo-accent">Банк</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="active">Главная</a>
+      <a href="accounts.html">Счета</a>
+      <a href="transfer.html">Перевод</a>
+      <a href="history.html">История</a>
+      <a href="cashback.html">Кэшбек</a>
+      <a href="chat.html">Чат</a>
+    </nav>
+    <div class="profile">
+      <span class="profile-name">Арсений Заварзин</span>
+      <div class="avatar">АЗ</div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="container">
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Добрый день, Арсений</h1>
+        <p class="page-sub">Сегодня 24 декабря · Ваши финансы под контролем</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="balance">
+        <div class="balance-label">Основной счёт · •••• 4417</div>
+        <div class="balance-value">248 730,50 ₽</div>
+        <div class="balance-meta">
+          <span>Доступно: 248 730,50 ₽</span>
+          <span>Кэшбек за месяц: 1 240 ₽</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge">Кэшбек</span>
+        <h3 class="card-title mt-12" style="font-size:20px">До 15% на любимые категории</h3>
+        <p class="card-sub mt-8">Выберите категории на май и получайте повышенный возврат.</p>
+        <a class="btn btn-ghost mt-24" href="cashback.html">Настроить</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">Быстрые действия</h2>
+    <div class="quick">
+      <a class="quick-item" href="transfer.html">
+        <span class="quick-icon"><img src="imgs/transfer.svg" alt="" width="20" height="20" style="color: #fff"></span>
+        <span class="quick-label">Перевод</span>
+      </a>
+      <a class="quick-item" href="accounts.html">
+        <span class="quick-icon"><img src="imgs/accounts.svg" alt="" width="20" height="20"></span>
+        <span class="quick-label">Счета</span>
+      </a>
+      <a class="quick-item" href="cashback.html">
+        <span class="quick-icon"><img src="imgs/cashback.svg" alt="" width="20" height="20"></span>
+        <span class="quick-label">Кэшбек</span>
+      </a>
+      <a class="quick-item" href="chat.html">
+        <span class="quick-icon"><img src="imgs/chat.svg" alt="" width="20" height="20"></span>
+        <span class="quick-label">Чат с банком</span>
+      </a>
+    </div>
+
+    <div class="split mt-24">
+      <div class="card">
+        <div class="row-between">
+          <h3 class="card-title">Последние операции</h3>
+          <a class="link" href="history.html">Все операции →</a>
+        </div>
+
+        <div class="tx" style="margin-top:10px">
+          <div class="tx-icon">П</div>
+          <div class="tx-info">
+            <div class="tx-title">Пятёрочка</div>
+            <div class="tx-sub">Супермаркеты · сегодня, 14:32</div>
+          </div>
+          <div class="tx-amount">−1 240 ₽</div>
+        </div>
+
+        <div class="tx">
+          <div class="tx-icon">З</div>
+          <div class="tx-info">
+            <div class="tx-title">Зарплата</div>
+            <div class="tx-sub">Поступление · сегодня, 09:00</div>
+          </div>
+          <div class="tx-amount plus">+120 000 ₽</div>
+        </div>
+
+        <div class="tx">
+          <div class="tx-icon">Т</div>
+          <div class="tx-info">
+            <div class="tx-title">Яндекс Такси</div>
+            <div class="tx-sub">Транспорт · вчера, 21:14</div>
+          </div>
+          <div class="tx-amount">−389 ₽</div>
+        </div>
+
+        <div class="tx">
+          <div class="tx-icon">К</div>
+          <div class="tx-info">
+            <div class="tx-title">Кофемания</div>
+            <div class="tx-sub">Кафе · вчера, 12:05</div>
+          </div>
+          <div class="tx-amount">−560 ₽</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h3 class="card-title">Цель «Отпуск»</h3>
+          <span class="badge">72%</span>
+        </div>
+        <p class="card-sub mt-8">Накоплено 144 000 ₽ из 200 000 ₽</p>
+        <div class="progress mt-16"><span style="width:72%"></span></div>
+        <a class="link mt-16" href="accounts.html" style="display:inline-block">Подробнее →</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>2026 © БанкаБанк. Демонстрационный проект.</span>
+    <a href="tel:88001234567"><span>Поддержка 24/7 · 8 800 123-45-67</span></a>
+  </div>
+</footer>
+
+</body>
 </html>

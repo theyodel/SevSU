@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>БанкаБанк — Перевод</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="logo" href="index.html">
+      Банка<span class="logo-accent">Банк</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="accounts.html">Счета</a>
+      <a href="transfer.html" class="active">Перевод</a>
+      <a href="history.html">История</a>
+      <a href="cashback.html">Кэшбек</a>
+      <a href="chat.html">Чат</a>
+    </nav>
+    <div class="profile">
+      <span class="profile-name">Арсений Заварзин</span>
+      <div class="avatar">АЗ</div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="container">
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Перевод</h1>
+        <p class="page-sub">Переводите деньги быстро и без комиссии</p>
+      </div>
+    </div>
+
+    <div class="split">
+
+      <!-- Форма -->
+      <form class="card" onsubmit="return false">
+        <h3 class="card-title">Новый перевод</h3>
+
+        <div class="field mt-16">
+          <label>Откуда</label>
+          <select class="input">
+            <option>Основной счёт · •••• 4417 — 248 730,50 ₽</option>
+            <option>Накопительный счёт · •••• 8820 — 1 512 000,00 ₽</option>
+            <option>Валютный счёт · •••• 1103 — 1 250,00 $</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Кому</label>
+          <input class="input" type="text" placeholder="Телефон, карта или счёт">
+        </div>
+
+        <div class="field">
+          <label>Сумма</label>
+          <input class="input" type="text" placeholder="0 ₽">
+        </div>
+
+        <div class="chips mb-16">
+          <span class="chip">500 ₽</span>
+          <span class="chip">1 000 ₽</span>
+          <span class="chip">5 000 ₽</span>
+          <span class="chip">10 000 ₽</span>
+        </div>
+
+        <div class="field">
+          <label>Комментарий</label>
+          <input class="input" type="text" placeholder="Необязательно">
+        </div>
+
+        <button class="btn btn-primary w-full" type="button">Перевести</button>
+      </form>
+
+      <!-- Правая колонка -->
+      <div class="grid">
+
+        <div class="card">
+          <h3 class="card-title">Недавние получатели</h3>
+
+          <div class="tx" style="margin-top:10px">
+            <div class="tx-icon">А</div>
+            <div class="tx-info">
+              <div class="tx-title">Неберова Юлия</div>
+              <div class="tx-sub">+7 978 ••• 89 47</div>
+            </div>
+          </div>
+
+          <div class="tx">
+            <div class="tx-icon">М</div>
+            <div class="tx-info">
+              <div class="tx-title">Заварзина Светлана</div>
+              <div class="tx-sub">+7 952 ••• 09 85</div>
+            </div>
+          </div>
+
+          <div class="tx">
+            <div class="tx-icon">Е</div>
+            <div class="tx-info">
+              <div class="tx-title">Демиденко Кирилл</div>
+              <div class="tx-sub">+7 997 ••• 33 90</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Лимиты</h3>
+          <p class="card-sub mt-8">Переводы по номеру телефона — без комиссии.</p>
+          <div class="progress mt-16"><span style="width:48%"></span></div>
+          <p class="card-sub mt-12">Использовано 48 000 ₽ из 100 000 ₽ в месяц</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>2026 © БанкаБанк. Демонстрационный проект.</span>
+    <a href="tel:88001234567"><span>Поддержка 24/7 · 8 800 123-45-67</span></a>
+  </div>
+</footer>
+
+</body>
+</html>
