@@ -14,10 +14,10 @@
         <td>3</td> <td>95</td> <td>19.12.26</td>
     </tr>
     <tr>
-        <td>4</td> <td>--</td> <td>--.--.--</td>
+        <td>4</td> <td>90</td> <td>26.12.26</td>
     </tr>
     <tr>
-        <td>5</td> <td>--</td> <td>--.--.--</td>
+        <td>5</td> <td>90</td> <td>26.12.26</td>
     </tr>
     <tr>
         <td>6</td> <td>95</td> <td>19.12.26</td>
