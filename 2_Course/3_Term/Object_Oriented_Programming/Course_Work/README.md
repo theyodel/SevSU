@@ -1,0 +1,1 @@
+Написание и защита курсовой работы третьего семестра второго курса рассчитана как командная работа. Ознакомиться с её выполнением можно по [ссылке](https://github.com/zavzay/registration-system) -> https://github.com/zavzay/registration-system
