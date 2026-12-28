@@ -20,6 +20,6 @@
         <td>12</td> <td>90</td> <td>21.12.26</td>
     </tr>
     <tr>
-        <td>13</td> <td>--</td> <td>--.--.--</td>
+        <td>13</td> <td>95</td> <td>28.12.26</td>
     </tr>
 </table>
