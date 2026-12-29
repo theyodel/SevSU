@@ -23,9 +23,9 @@
         <td>6</td> <td>90</td> <td>12.12.26</td>
     </tr>
     <tr>
-        <td>7</td> <td>--</td> <td>--.--.--</td>
+        <td>7</td> <td>75</td> <td>26.12.26</td>
     </tr>
     <tr>
-        <td>8</td> <td>--</td> <td>--.--.--</td>
+        <td>8</td> <td>80</td> <td>29.12.26</td>
     </tr>
 </table>
